@@ -1,0 +1,12 @@
+{
+  "name": "ailearn",
+  "version": "0.1.0",
+  "description": "Browser-based learning engine: beginner to expert in any skill. Zero dependencies, no build step.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate": "node tools/validate-courses.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}

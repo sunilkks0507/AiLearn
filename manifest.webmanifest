@@ -1,0 +1,11 @@
+{
+  "name": "AiLearn",
+  "short_name": "AiLearn",
+  "description": "Go from beginner to expert in any skill. Retrieval practice, spaced repetition, mastery learning.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
