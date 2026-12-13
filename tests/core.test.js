@@ -18,6 +18,10 @@ test('md renders tables and fenced code safely', () => {
   assert.match(html, /<pre><code>SELECT \* FROM t;/);
 });
 
+test('md renders headings', () => {
+  assert.match(U.md('### Title\n\ntext'), /<h4>Title<\/h4><p>text<\/p>/);
+});
+
 test('normAnswer ignores case, spacing, trailing punctuation', () => {
   assert.equal(U.normAnswer('  COUNT( * ) ;'), U.normAnswer('count(*)'));
   assert.equal(U.normAnswer('Group  By'), 'group by');

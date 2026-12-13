@@ -28,9 +28,11 @@
     const isUl = (l) => /^\s*[-*] /.test(l);
     const isOl = (l) => /^\s*\d+\. /.test(l);
     const isTable = (l) => /^\s*\|.*\|\s*$/.test(l);
+    const isHead = (l) => /^#{1,4} /.test(l);
     while (i < lines.length) {
       const l = lines[i];
       if (l.trim() === '') { i++; continue; }
+      if (isHead(l)) { out.push('<h4>' + inline(esc(l.replace(/^#{1,4} /, ''))) + '</h4>'); i++; continue; }
       if (l.startsWith('```')) {
         const buf = [];
         i++;
@@ -64,7 +66,7 @@
         continue;
       }
       const buf = [];
-      while (i < lines.length && lines[i].trim() !== '' && !lines[i].startsWith('```') && !isUl(lines[i]) && !isOl(lines[i]) && !isTable(lines[i])) buf.push(lines[i++]);
+      while (i < lines.length && lines[i].trim() !== '' && !lines[i].startsWith('```') && !isUl(lines[i]) && !isOl(lines[i]) && !isTable(lines[i]) && !isHead(lines[i])) buf.push(lines[i++]);
       out.push('<p>' + inline(esc(buf.join('\n'))).replace(/\n/g, '<br>') + '</p>');
     }
     return out.join('');
