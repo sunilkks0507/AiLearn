@@ -87,7 +87,7 @@
           if (it.type === 'mcq') {
             if (!isArr(it.choices) || it.choices.length < 2 || it.choices.length > 6 || !it.choices.every(isStr)) err(q + '.choices must be 2-6 strings.');
             else {
-              if (new Set(it.choices.map((x) => x.trim().toLowerCase())).size !== it.choices.length) err(q + ': duplicate choices.');
+              if (new Set(it.choices).size !== it.choices.length) err(q + ': duplicate choices.');
               if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= it.choices.length) err(q + '.answer must be the 0-based index of the correct choice.');
             }
           } else if (it.type === 'short') {

@@ -199,3 +199,17 @@ test('stats: streak counts consecutive days including today', () => {
   assert.equal(s.streak, 3);
   assert.equal(s.calib.ok.n, 3);
 });
+
+test('buildSession practice mode: weakest cards only, no lesson, no new items', () => {
+  const c = tinyCourse();
+  const cs = E.newCourseState(0);
+  const state = { log: [] };
+  const now = 1_700_000_000_000;
+  cs.lessons.a = now;
+  c.skills[0].items.forEach((it) => E.recordAnswer(state, 'tiny', cs, it, 3, {}, 0, now));
+  const { steps, meta } = E.buildSession(c, cs, { size: 3, now: now + 1000, rnd: A.util.seeded(5), practice: true });
+  assert.equal(steps.length, 3);
+  assert.ok(steps.every((s) => s.kind === 'item' && s.mode === 'extra'));
+  assert.equal(meta.lesson, false);
+  assert.equal(E.buildSession(c, E.newCourseState(0), { practice: true }).meta.empty, true);
+});

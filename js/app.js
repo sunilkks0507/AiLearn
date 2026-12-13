@@ -90,7 +90,7 @@
     if (parts[0] === 'c' && parts[1]) {
       const course = getCourse(parts[1]);
       if (!course) return viewNotFound();
-      if (parts[2] === 'study') return startSession(course, params.get('skill'));
+      if (parts[2] === 'study') return startSession(course, params.get('skill'), params.get('mode') === 'practice');
       if (parts[2] === 'placement') return viewPlacementIntro(course);
       if (parts[2] === 'lesson' && parts[3]) return viewLessonOnly(course, parts[3]);
       if (parts[2] === 'project' && parts[3]) return viewProject(course, parts[3]);
@@ -226,7 +226,7 @@
           <div class="bar"><i style="width:${pct(st.overall)}"></i></div>
           <a class="btn primary big block" href="#/c/${esc(course.id)}/study">${esc(sessionLabel)}</a>
           <p class="muted small center">${next ? 'Next up: <strong>' + esc(next.title) + '</strong>' : st.complete ? 'Path complete. Keep your skills sharp with reviews.' : ''}</p>
-          <div class="row center"><a class="btn small" href="#/c/${esc(course.id)}/placement">${csv.diag ? 'Retake placement test' : 'Take placement test'}</a></div>
+          <div class="row center">${stats.cards ? `<a class="btn small" href="#/c/${esc(course.id)}/study?mode=practice">Extra practice</a>` : ''}<a class="btn small" href="#/c/${esc(course.id)}/placement">${csv.diag ? 'Retake placement test' : 'Take placement test'}</a></div>
         </aside>
       </section>
 
@@ -314,10 +314,10 @@
 
   /* ------------------------------------------------------------------ session player */
 
-  function startSession(course, focus) {
+  function startSession(course, focus, practice) {
     const cs = store.state.courses[course.id] || (store.courseState(course.id), store.state.courses[course.id]);
     store.save();
-    const built = E.buildSession(course, cs, { size: store.state.settings.size, focus: focus || null });
+    const built = E.buildSession(course, cs, { size: store.state.settings.size, focus: focus || null, practice: !!practice });
     if (built.meta.empty) {
       setTitle(course.title);
       shell(`${nav()}<main class="wrap narrow center"><h1>All caught up</h1><p class="lead">Nothing is due and there's no new material available right now. Come back tomorrow, or try the placement test to unlock more.</p><p class="row center"><a class="btn primary" href="#/c/${esc(course.id)}">Back to course</a></p></main>`);

@@ -129,6 +129,16 @@
     let target = null;
     if (opts.focus && ix.skill.has(opts.focus)) target = ix.skill.get(opts.focus);
 
+    if (opts.practice) {
+      // Extra practice: weakest memories first (lowest retrievability), no new material.
+      Object.keys(cs.cards).filter((id) => ix.item.has(id))
+        .map((id) => ({ id, r: F.cardR(cs.cards[id], now) }))
+        .sort((a, b) => a.r - b.r).slice(0, size)
+        .forEach((x) => { addItem(x.id, 'extra'); meta.extra++; });
+      meta.empty = steps.length === 0;
+      return { steps: U.shuffle(steps, rnd), meta, status };
+    }
+
     if (!target) {
       const maxRev = Math.ceil(size * 0.6);
       U.shuffle(dueCards(course, cs, now).slice(0, maxRev), rnd).forEach((d) => addItem(d.itemId, 'review'));

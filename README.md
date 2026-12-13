@@ -13,6 +13,12 @@ AiLearn is a zero-dependency web app: no build, no server, no account, no API ke
 | Passive tutorials | **Worked examples that fade** into independent practice, then **projects** with rubrics |
 | Feeling like you know it | **Confidence ratings** and a calibration report show what you actually know |
 
+![Course page with path, stats and mastery](docs/screens/course.png)
+
+| | |
+|---|---|
+| ![Library](docs/screens/home.png) | ![Practice session with feedback](docs/screens/session.png) |
+
 ## Try it
 
 ```bash
@@ -28,6 +34,7 @@ Built-in courses:
 | **Learning How to Learn** | non-technical | 4 stages · 10 skills · 60 items · 2 projects |
 | **SQL: From Zero to Analyst** | technical | 4 stages · 12 skills · 76 items · 3 projects |
 | **Critical Thinking & Everyday Reasoning** | non-technical | 4 stages · 9 skills · 54 items · 2 projects |
+| **Python: From First Line to Real Programs** | technical | 4 stages · 10 skills · 60 items · 2 projects |
 
 ## Make a course on *anything*, with your Claude plan
 
@@ -51,9 +58,10 @@ The research behind each decision, and the limits of the evidence, are in [docs/
 ## Development
 
 ```bash
-npm test                    # 35+ tests: engine, FSRS properties, every course, simulated learners, Studio import
+npm test                    # 40 tests: engine, FSRS properties, every course, simulated learners, Studio import
 npm run validate            # validate courses and their wiring
 node tools/verify-sql.js    # checks the SQL course's answers against a real SQLite engine
+node tools/verify-python.js # runs every code snippet in the Python course with real Python
 ```
 
 No dependencies to install. Node ≥ 22 is only needed for the tests/tools; the app itself is plain browser JavaScript.
